@@ -1,0 +1,42 @@
+<div class="row">
+   
+    <div class="col-md-4 mt-4" *ngFor="let post of postArr; trackBy : trackByPostId">
+  
+      <div class="card h-100 mb-4 border-0 shadow-sm rounded-4 bg-white">
+  
+        <!-- Header -->
+        <div class="card-header rounded-top-4"
+             style="background: linear-gradient(135deg, #f8bbd0, #ffcc80);
+                    color: #6a1b4d;">
+          <h5 class="m-0 fw-bold">{{post.title}}</h5>
+        </div>
+  
+        <!-- Body -->
+        <div class="card-body">
+          <p class="m-0 text-dark">
+            {{post.content}}
+          </p>
+        </div>
+  
+        <!-- Footer -->
+        <div class="card-footer d-flex justify-content-between border-0 bg-white">
+  
+          <button
+            (click)="onEdit(post)"
+            mat-raised-button
+            style="background-color: #ff8a65; color: white;">
+            Edit
+          </button>
+  
+          <button
+            (click)="onRemove(post.id)"
+            mat-raised-button
+            style="background-color: #f06292; color: white;">
+            Remove
+          </button>
+  
+        </div>
+  
+      </div>
+    </div>
+  </div>
